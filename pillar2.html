@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><title>North-West Minaret</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f5f1ea;color:#333}
+header{background:#6b4f2a;color:white;padding:20px;text-align:center}
+nav{background:#8b6b3d;padding:10px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
+.container{max-width:1000px;margin:auto;padding:20px}
+.card{background:white;border-radius:10px;padding:20px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+img{width:100%;max-width:700px;border-radius:8px}
+button{padding:10px 15px;margin:5px;cursor:pointer}
+footer{text-align:center;padding:20px}
+</style>
+<script>
+function speak(en,hi){
+ let lang=document.getElementById('lang').value;
+ let text=(lang==='hi')?hi:en;
+ let u=new SpeechSynthesisUtterance(text);
+ u.lang=(lang==='hi')?'hi-IN':'en-IN';
+ speechSynthesis.speak(u);
+ document.getElementById('content').innerHTML=(lang==='hi')?hi:en;
+}
+</script>
+</head>
+<body>
+<header><h1>North-West Minaret</h1></header>
+<nav><a href='index.html'>Home</a></nav>
+<div class='container'><div class='card'>
+<label>Select Language:</label>
+<select id='lang'>
+<option value='en'>English</option>
+<option value='hi'>Hindi</option>
+</select>
+<br><br>
+<img src='https://upload.wikimedia.org/wikipedia/commons/d/da/Taj-Mahal.jpg'>
+<h2>North-West Minaret</h2>
+<p id='content'>The north-west minaret mirrors the opposite tower and showcases Mughal engineering.</p>
+<button onclick="speak(`The north-west minaret mirrors the opposite tower and showcases Mughal engineering.`,`उत्तर-पश्चिम मीनार दूसरी मीनार का प्रतिबिंब है और मुगल इंजीनियरिंग को दर्शाती है।`)">🔊 Listen</button>
+</div></div>
+<footer>Taj Mahal Smart Heritage Tourism Project</footer>
+</body></html>
